@@ -23,7 +23,8 @@ body {
 }
 
 .navbar a {
-  font-weight: 200;
+  font-weight: 700;
+  font-size: 17px;
   color: white;
   padding: 14px 16px;
   text-decoration: none;
@@ -182,8 +183,8 @@ h2 {
 
 .card-header {
   padding: .75rem 1.25rem;
-  background-color: white;
-  border-bottom: 1px solid rgba(0,0,0,.075);
+  background-color: #eef9ff;
+  border-bottom: 1px solid rgba(0,0,0,.08);
   border-top-left-radius: .25rem;
   border-top-right-radius: .25rem;
 }
@@ -317,6 +318,18 @@ h4 {
   color: white;
 }
 
+/* Footer copyright styling */
+.footer-copy {
+  text-align: center;
+  font-size: 0.95rem;
+  color: rgba(0,0,0,0.6);
+  margin: 0.5rem 0;
+}
+
+body.dark .footer-copy {
+  color: rgba(216,238,254,0.85);
+}
+
 @media screen and (max-width: 768px) {
   .jumbotron {
     width: 100%;
@@ -380,3 +393,209 @@ h4 {
     display: flex;
   }
 }
+
+/* Dark mode variables and overrides */
+:root {
+  --bg-default: rgba(242, 242, 242, .6);
+  --text-default: rgba(0,0,0,.75);
+  --jumbotron-default: #31b0d5;
+  --navbar-default: #31b0d5;
+  --card-bg-default: #ffffff;
+  --card-border-default: rgba(0,0,0,.125);
+  --h2-default: #31b0d5;
+  --skills-bg-default: #31b0d5;
+  --blue-default: #3498db;
+}
+
+body.dark {
+  background: #071016;
+  color: #d8eefe;
+}
+
+body.dark .jumbotron {
+  background: #0b2a3b;
+}
+
+body.dark .navbar {
+  background-color: #071827;
+}
+
+body.dark h2 {
+  color: #7bd0ff;
+}
+
+body.dark .content-body {
+  color: #d8eefe;
+}
+
+body.dark .card,
+body.dark .project-card {
+  background-color: #0b2730;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.5);
+}
+
+body.dark h4 {
+  color: #b7c7d2;
+}
+
+body.dark .project-content a,
+body.dark .navbar a {
+  color: #cfeeff;
+}
+
+body.dark .skills li {
+  background: #0f3a4f;
+  color: #d8eefe;
+}
+
+body.dark .blue {
+  background: #083447;
+}
+
+body.dark .contact input,
+body.dark .contact textarea {
+  background: #0b2a3b;
+  color: #d8eefe;
+}
+
+/* Nav actions container for toggle */
+.nav-actions {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+}
+
+/* Fix remaining white backgrounds in dark mode */
+body.dark .white {
+  background: #07121a;
+}
+
+body.dark .card-header {
+  background-color: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+body.dark .project-image {
+  background: transparent;
+}
+
+body.dark .project-image img {
+  background: transparent;
+}
+
+body.dark .box-shadow {
+  -webkit-box-shadow: 0px 0px 1px 0px rgba(255,255,255,0.03);
+  -moz-box-shadow: 0px 0px 1px 0px rgba(255,255,255,0.03);
+  box-shadow: 0px 0px 1px 0px rgba(255,255,255,0.03);
+}
+
+/* From Uiverse.io by andrew-demchenk0 */
+.switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #73C0FC;
+  transition: .4s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 30px;
+  width: 30px;
+  border-radius: 20px;
+  left: 2px;
+  bottom: 2px;
+  z-index: 2;
+  background-color: #e8e8e8;
+  transition: .4s;
+}
+
+.sun svg {
+  position: absolute;
+  top: 6px;
+  left: 36px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+}
+
+.moon svg {
+  fill: #73C0FC;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+}
+
+/* .switch:hover */.sun svg {
+  animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+ 
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* .switch:hover */.moon svg {
+  animation: tilt 5s linear infinite;
+}
+
+@keyframes tilt {
+ 
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-10deg);
+  }
+
+  75% {
+    transform: rotate(10deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.input:checked + .slider {
+  background-color: #183153;
+}
+
+.input:focus + .slider {
+  box-shadow: 0 0 1px #183153;
+}
+
+.input:checked + .slider:before {
+  transform: translateX(30px);
+}
+
